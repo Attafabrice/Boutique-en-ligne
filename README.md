@@ -36,7 +36,7 @@ DB_USERNAME=...
 DB_PASSWORD=...
 
 # Code requis pour créer un compte admin via l'inscription
-ADMIN_REGISTER_CODE=MonCodeSecret123
+ADMIN_REGISTER_CODE=Votre code secret ici !
 ```
 
 - **Lancer les migrations et les seeders** :
