@@ -1,0 +1,1 @@
+{"version":2,"defects":{"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":7},"times":{"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":6.744,"Tests\\Feature\\OrderFlowTest::test_user_can_create_order_from_cart":8.642}}
