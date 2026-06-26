@@ -96,9 +96,9 @@
         }
         
         .logo-container img {
-            max-width: 150px;
+            max-width: 40px;         /* Ajustez selon la taille de votre logo */
             height: auto;
-            transition: transform 0.3s ease;
+            display: block;
         }
         
         .admin-topbar {
@@ -234,7 +234,7 @@
             <div class="admin-sidebar">
                 <div class="admin-brand">
                     <div class="logo-container">
-                        <img src="{{ asset('img/logo.png') }}" alt="3D ENTREPRISE">
+                        <img src="{{ asset('img/logo_domi.jpg') }}" alt="MR LE RESPONSABLE">
                     </div>
                     {{-- <strong style="color: var(--primary-green);">3D ENTREPRISE</strong> --}}
                 </div>

@@ -50,7 +50,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
         <div class="container">
             <a class="navbar-brand" href="{{ route('products.index') }}">
-                <img src="{{ asset('img/logo.png') }}" alt="MaBoutique" class="logo-img"><span>MaBoutique</span>
+                <img src="{{ asset('img/logo_domi.jpg') }}" alt="MaBoutique" class="logo-img"><span>MaBoutique</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>

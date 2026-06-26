@@ -54,7 +54,6 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store');
 });
-
 Route::post('/logout', [AuthController::class, 'destroy'])->middleware(['auth', 'active'])->name('logout');
 
 /*
@@ -101,10 +100,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active', 'admin'])-
 
     // Gestion des produits (CRUD + activation/désactivation)
     Route::resource('products', AdminProductController::class)->except(['show']);
-    Route::post('products/{product}/toggle-status', [AdminProductController::class, 'toggleStatus'])
-        ->name('products.toggle-status');
-    Route::delete('products/{product}/images/{image}', [AdminProductController::class, 'deleteImage'])
-        ->name('products.images.delete');
+    Route::post('products/{product}/toggle-status', [AdminProductController::class, 'toggleStatus'])->name('products.toggle-status');
+    Route::delete('products/{product}/images/{image}', [AdminProductController::class, 'deleteImage'])->name('products.images.delete');
 
     // Gestion des catégories
     Route::resource('categories', CategoryController::class)->except(['show']);
@@ -120,6 +117,4 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active', 'admin'])-
     Route::post('users', [UserController::class, 'store'])->name('users.store');
     Route::post('users/{user}/role', [UserController::class, 'updateRole'])->name('users.update-role');
     Route::post('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggle-status');
-
 });
-
