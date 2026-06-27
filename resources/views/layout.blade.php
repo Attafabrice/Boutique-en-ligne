@@ -10,41 +10,77 @@
     @stack('styles')
     <style>
         .navbar-brand {
-    display: flex;           /* Active Flexbox */
-    align-items: center;     /* Aligne verticalement */
-    gap: 10px;               /* Espace entre le logo et le texte */
-    text-decoration: none;   /* Enlève le soulignement */
-    }
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
 
-    .logo-img {
-    max-width: 40px;         /* Ajustez selon la taille de votre logo */
-    height: auto;
-    display: block;
-    }
-    .navbar-brand span {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: white;
-    }
+        .logo-img {
+            max-width: 40px;
+            height: auto;
+            display: block;
+        }
 
-   .footer-content {
-    display: grid;
-    background-color: azure;
-    grid-template-columns: 1fr auto;  /* 2 colonnes : flexible + auto */
-    align-items: center;
-    gap: 20px;
-    padding: 20px;
-}
+        .navbar-brand span {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+        }
 
-/* Version responsive */
-@media (max-width: 768px) {
-    .footer-content {
-        grid-template-columns: 1fr;     /* Une seule colonne sur mobile */
-        text-align: center;
-        gap: 10px;
-    }
-}
-</style>
+        .footer-content {
+            display: grid;
+            background-color: azure;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* WhatsApp Flottant */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .whatsapp-float img:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Version responsive */
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .whatsapp-float img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
@@ -140,14 +176,24 @@
         @yield('content')
     </div>
 
+    <!-- WhatsApp Flottant -->
+    <a href="https://wa.me/2250787155077?text=Bonjour%20je%20souhaite%20obtenir%20plus%20d'informations" 
+       class="whatsapp-float" 
+       target="_blank" 
+       aria-label="Contactez-nous sur WhatsApp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+             alt="WhatsApp" 
+             title="Contactez-nous sur WhatsApp">
+    </a>
+
     <footer class="footer-content">
-    <div class="copyright">
-        © 2026 MaBoutique. Tous droits réservés.
-    </div>
-    <div class="developer">
-        Design & Develop by <a href="https://dezignextagency.vercel.app" target="_blank">DezignextAgency.vercel.app</a>
-    </div>
-</footer>
+        <div class="copyright">
+            © 2026 MaBoutique. Tous droits réservés.
+        </div>
+        <div class="developer">
+            Design & Develop by <a href="https://dezignextagency.vercel.app" target="_blank">DezignextAgency.vercel.app</a>
+        </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

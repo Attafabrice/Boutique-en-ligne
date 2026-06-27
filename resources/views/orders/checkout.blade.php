@@ -15,7 +15,7 @@
                     <strong>Adresse & paiement</strong>
                 </div>
                 <div class="card-body">
-                    <form method="POST" action="{{ route('orders.store') }}">
+                    <form method="POST" action="{{ route('orders.store') }}" id="orderForm">
                         @csrf
 
                         <div class="mb-3">
@@ -87,8 +87,28 @@
                             @enderror
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-lg w-100">
-                            Confirmer la commande
+                        {{-- Zone d'affichage du paiement Wave --}}
+                        <div id="wavePaymentInfo" style="display: none;" class="alert alert-success">
+                            <h5>📱 Paiement par Wave</h5>
+                            <p>Veuillez transférer le montant sur ce numéro :</p>
+                            <div class="text-center my-3">
+                                <h2 class="text-primary">2250102030405</h2>
+                                <p class="text-muted">Numéro Wave du marchand</p>
+                            </div>
+                            <div class="text-center">
+                                <h4>{{ number_format($total, 0, ',', ' ') }} F CFA</h4>
+                                <p class="text-muted">Montant à payer</p>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="paymentConfirmed" required>
+                                <label class="form-check-label" for="paymentConfirmed">
+                                    Je confirme avoir effectué le paiement sur le numéro Wave ci-dessus
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100" id="submitBtn">
+                            <i class="fas fa-check"></i> Confirmer la commande
                         </button>
                     </form>
                 </div>
@@ -125,5 +145,43 @@
             </div>
         </div>
     </div>
-@endsection
 
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const paymentRadios = document.querySelectorAll('input[name="payment_method"]');
+        const waveInfo = document.getElementById('wavePaymentInfo');
+        const form = document.getElementById('orderForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Afficher/masquer les infos Wave
+        paymentRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'wave') {
+                    waveInfo.style.display = 'block';
+                } else {
+                    waveInfo.style.display = 'none';
+                }
+            });
+        });
+
+        // Vérifier au chargement
+        if (document.querySelector('input[name="payment_method"]:checked')?.value === 'wave') {
+            waveInfo.style.display = 'block';
+        }
+
+        // Validation du formulaire
+        form.addEventListener('submit', function(e) {
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked');
+            
+            if (paymentMethod && paymentMethod.value === 'wave') {
+                const confirmed = document.getElementById('paymentConfirmed');
+                if (!confirmed.checked) {
+                    e.preventDefault();
+                    alert('Veuillez confirmer que vous avez effectué le paiement sur le numéro Wave');
+                    return;
+                }
+            }
+        });
+    });
+    </script>
+@endsection
