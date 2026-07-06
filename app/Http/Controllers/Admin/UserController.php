@@ -19,8 +19,7 @@ class UserController extends Controller
     }
 
     // Afficher le formulaire de création
-    public function create()
-    {
+    public function create(){
     return view('admin.users.create');
     }
 
